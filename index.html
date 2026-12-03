@@ -1,20 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="UIF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=0" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>MD Conservation Lands Map</title>
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
         <style>
-            body { margin:0}
-            #map { height: 100vh;}
+            body { margin: 0; font-family: system-ui, sans-serif; color: #1f2933; }
+            header { padding: 12px 20px; background: #1f4d2e; color: #fff; }
+            header h1 { margin: 0; font-size: 1.3rem; }
+            header p { margin: 4px 0 0; font-size: 0.9rem; }
+            main { display: flex; height: calc(100vh - 72px); }
+            #sidebar { width: 280px; padding: 16px; overflow-y: auto; border-right: 1px solid #d9e2ec; background: #f7faf7; }
+            #count { font-size: 0.85rem; color: #52606d; margin-top: 0; }
+            #area-list { list-style: none; padding: 0; margin: 0; }
+            #area-list li { padding: 8px 10px; margin-bottom: 6px; border-radius: 6px; background: #fff; border: 1px solid #d9e2ec; cursor: pointer; }
+            #area-list li:hover, #area-list li:focus { border-color: #2f7d4f; outline: none; }
+            #area-list .meta { display: block; font-size: 0.8rem; color: #52606d; }
+            #map { flex: 1; min-height: 400px; }
             .legend { background: #fff; padding: 8px 10px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.3); font: 14px/1.6 sans-serif; }
             .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 
         </style>
     </head>
     <body>
-        <div id="map"></div>
+        <header>
+            <h1>Maryland Conservation Map</h1>
+            <p>a small demo of Leaflet.js, protected areas are from a GeoJSON file</p>
+        </header>
+        <main>
+            <aside id="sidebar" aria-label="protected areas">
+                <p id="count" aria-live="polite"></p>
+                <ul id="area-list"></ul>
+            </aside>
+            <div id="map" role="region" aria-label="Map of protected areas in MD"></div>
+        </main>        
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
         <script src="app.js"></script>
     </body>

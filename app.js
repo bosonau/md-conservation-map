@@ -2,7 +2,7 @@
 const TYPE_COLORS = {
     "State Park": "#2f7d4f",
     "National Park": "#8a5a00",
-    "Wildlife Refugee": "#1d6fa5"
+    "Wildlife Refuge": "#1d6fa5"
 };
 
 //escape text
@@ -26,13 +26,14 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 async function loadAreas() {
     const response = await fetch("data/protected-areas.geojson");
     const geojson = await response.json();
+    const list = document.getElementById("area-list");
 
   geojson.features.forEach(feature => {
     const p = feature.properties;
     const [lng, lat] = feature.geometry.coordinates;
     const color = TYPE_COLORS[p.type] || "#555";     
 
-    L.circleMarker([lat, lng], {
+    const marker = L.circleMarker([lat, lng], {
       radius: 9,
       color: "#fff",
       weight: 2,
@@ -43,14 +44,37 @@ async function loadAreas() {
                   ${escapeHtml(p.type)} &middot; ${escapeHtml(p.county)}<br>
                   ${escapeHtml(p.description)}`)
       .addTo(map);
+    
+    const li = document.createElement("li");
+    li.tabIndex=0;
+    li.innerHTML=`<span class="swatch" style="background:${color}"></span><strong>${escapeHtml(p.name)}</strong>
+                    <span class="meta">${escapeHtml(p.type)} &middot; ${escapeHtml(p.county)}</span>`;
+    
+    const focusArea = () => {
+        map.flyTo([lat,lng], 11); //zoom
+        marker.openPopup();
+    };
+    li.addEventListener("click", focusArea);
+    li.addEventListener("keydown", e => {
+        if (e.key === "Enter") focusArea();
+    });
+    list.appendChild(li);
   });
+
+  document.getElementById("count").textContent = `${geojson.features.length} areas`;
+
+  //zoom map to fit all pts
+  const bounds = L.latLngBounds(
+    geojson.features.map(f=> [f.geometry.coordinates[1], f.geometry.coordinates[0]])
+  );
+  map.fitBounds(bounds, {padding: [40,40]});
 
 }
 
 const legend = L.control({position:"bottomright"});
 legend.onAdd = () => {
     const div = L.DomUtil.create("div", "legend");
-    div.innerHTML= "<string>Type</strong><br>" + Object.entries(TYPE_COLORS)
+    div.innerHTML= "<strong>Type</strong><br>" + Object.entries(TYPE_COLORS)
      .map(([type,color]) => `<span class="swatch" style="background:${color}"></span>${type}`)
      .join("<br>");
     return div;
