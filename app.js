@@ -7,3 +7,16 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "&copy; OpenStreetMap contributors"
 }).addTo(map);
 
+//load geojson file and add markers for features
+async function loadAreas() {
+    const response = await fetch("data/protected-areas.geojson");
+    const geojson = await response.json();
+
+    geojson.features.forEach(feature => {
+        const [lng, lat] = feature.geometry.coordinates;
+        L.marker([lat,lng]) // switch up lat and lng
+        .addTo(map);
+    });
+}
+
+loadAreas();
