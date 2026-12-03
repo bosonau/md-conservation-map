@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-76.78, 39.29] },
+      "properties": { "name": "Patapsco Valley State Park", "type": "State Park", "county": "Baltimore / Howard",
+        "description": "Forested river valley along the Patapsco River." } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-76.51, 39.46] },
+      "properties": { "name": "Gunpowder Falls State Park", "type": "State Park", "county": "Baltimore / Harford",
+        "description": "Stream valleys, trails, and Chesapeake Bay shoreline." } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-79.42, 39.50] },
+      "properties": { "name": "Swallow Falls State Park", "type": "State Park", "county": "Garrett",
+        "description": "Waterfalls and old-growth hemlock forest." } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-76.42, 38.40] },
+      "properties": { "name": "Calvert Cliffs State Park", "type": "State Park", "county": "Calvert",
+        "description": "Bayside cliffs known for Miocene fossils." } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-75.15, 38.20] },
+      "properties": { "name": "Assateague Island National Seashore", "type": "National Park", "county": "Worcester",
+        "description": "Barrier island with beaches, marshes, and wild horses." } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-77.45, 39.65] },
+      "properties": { "name": "Catoctin Mountain Park", "type": "National Park", "county": "Frederick",
+        "description": "Eastern hardwood forest in the Blue Ridge foothills." } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-76.12, 38.44] },
+      "properties": { "name": "Blackwater National Wildlife Refuge", "type": "Wildlife Refuge", "county": "Dorchester",
+        "description": "Tidal marsh habitat for migrating waterfowl and bald eagles." } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-76.42, 38.98] },
+      "properties": { "name": "Eastern Neck National Wildlife Refuge", "type": "Wildlife Refuge", "county": "Kent",
+        "description": "Island refuge at the mouth of the Chester River." } }
+  ]
+}
