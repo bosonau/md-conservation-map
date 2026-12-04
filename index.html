@@ -13,6 +13,8 @@
             main { display: flex; height: calc(100vh - 72px); }
             #sidebar { width: 280px; padding: 16px; overflow-y: auto; border-right: 1px solid #d9e2ec; background: #f7faf7; }
             #count { font-size: 0.85rem; color: #52606d; margin-top: 0; }
+            #sidebar label {font-weight:600; display: block; margin-bottom: 4px;}
+            #sidebar select {width: 100%; padding: 6px; margin-bottom: 8px;}
             #area-list { list-style: none; padding: 0; margin: 0; }
             #area-list li { padding: 8px 10px; margin-bottom: 6px; border-radius: 6px; background: #fff; border: 1px solid #d9e2ec; cursor: pointer; }
             #area-list li:hover, #area-list li:focus { border-color: #2f7d4f; outline: none; }
@@ -30,6 +32,10 @@
         </header>
         <main>
             <aside id="sidebar" aria-label="protected areas">
+                <label for="type-filter">Show</label>
+                <select id="type-filter">
+                    <option value="all">All</option>
+                </select>
                 <p id="count" aria-live="polite"></p>
                 <ul id="area-list"></ul>
             </aside>
