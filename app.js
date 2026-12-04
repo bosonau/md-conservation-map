@@ -13,14 +13,23 @@ function escapeHtml(text) {
 }
 
 
-//create map, on MD, zoom at 8
-const map = L.map("map").setView([39.0, -77.0], 8);
-
-//add openstreetmap tiles as base map
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+//define 2 maps - openstreetMaps and Esri world imagery (sat)
+const streets = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: "&copy; OpenStreetMap contributors"
-}).addTo(map);
+});
+const imagery = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 19, attribution: "Tiles &copy; Esri" }
+);
+
+//start w/ streets
+const map = L.map("map", { layers: [streets] }).setView([39.0, -77.0], 8);
+L.control.layers({ "Streets": streets, "Satellite": imagery }).addTo(map);
+
+//scale bar in miles and km
+L.control.scale({imperial: true, metric: true}).addTo(map);
+
 
 //load geojson file and add markers for features
 let allFeatures = [];
